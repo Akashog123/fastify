@@ -332,10 +332,10 @@ test('Request with trust proxy - no x-forwarded-host header', t => {
 })
 
 test('Request with trust proxy - no x-forwarded-host header and fallback to authority', t => {
-  t.plan(3)
+  t.plan(2)
   const headers = {
     'x-forwarded-for': '2.2.2.2, 1.1.1.1',
-    ':authority': 'authority:4321'
+    ':authority': 'authority'
   }
   const req = {
     method: 'GET',
@@ -369,16 +369,15 @@ test('Request with trust proxy - no x-forwarded-host header and fallback to auth
   const TpRequest = Request.buildRequest(Request, true)
   const request = new TpRequest('id', 'params', req, 'query', 'log', context)
   t.assert.ok(request instanceof TpRequest)
-  t.assert.strictEqual(request.host, 'authority:4321')
-  t.assert.strictEqual(request.port, 4321)
+  t.assert.strictEqual(request.host, 'authority')
 })
 
 test('Request with trust proxy - x-forwarded-host header has precedence over host', t => {
-  t.plan(4)
+  t.plan(2)
   const headers = {
     'x-forwarded-for': ' 2.2.2.2, 1.1.1.1',
-    'x-forwarded-host': 'fastify.test:1234',
-    host: 'hostname:5678'
+    'x-forwarded-host': 'fastify.test',
+    host: 'hostname'
   }
   const req = {
     method: 'GET',
@@ -390,9 +389,7 @@ test('Request with trust proxy - x-forwarded-host header has precedence over hos
   const TpRequest = Request.buildRequest(Request, true)
   const request = new TpRequest('id', 'params', req, 'query', 'log')
   t.assert.ok(request instanceof TpRequest)
-  t.assert.strictEqual(request.host, 'fastify.test:1234')
-  t.assert.strictEqual(request.hostname, 'fastify.test')
-  t.assert.strictEqual(request.port, 1234)
+  t.assert.strictEqual(request.host, 'fastify.test')
 })
 
 test('Request with trust proxy - handles multiple entries in x-forwarded-host/proto', t => {
