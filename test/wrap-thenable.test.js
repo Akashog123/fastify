@@ -8,7 +8,7 @@ const Reply = require('../lib/reply')
 
 test('should resolve immediately when reply[kReplyHijacked] is true', async t => {
   await new Promise(resolve => {
-    const reply = { request: {} }
+    const reply = {}
     reply[kReplyHijacked] = true
     const thenable = Promise.resolve()
     wrapThenable(thenable, reply)
