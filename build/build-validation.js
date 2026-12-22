@@ -40,7 +40,7 @@ const defaultInitOptions = {
   routerOptions: {
     allowUnsafeRegex: false,
     caseSensitive: true,
-    compile: true,
+    compile: false,
     ignoreTrailingSlash: false,
     ignoreDuplicateSlashes: false,
     maxParamLength: 100,
