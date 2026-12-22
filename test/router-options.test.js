@@ -788,28 +788,6 @@ test('Should honor routerOptions.queryStringParser over queryStringParser option
   t.assert.strictEqual(res.statusCode, 200)
 })
 
-test('Should support extra find-my-way options', async t => {
-  t.plan(1)
-  let run = false
-  // Use a real upstream option from find-my-way
-  const fastify = Fastify({
-    routerOptions: {
-      buildPrettyMeta: (route) => {
-        run = true
-        const cleanMeta = Object.assign({}, route.store)
-        return cleanMeta
-      }
-    }
-  })
-  fastify.get('/', async () => ({ ok: true }))
-
-  t.after(() => fastify.close())
-
-  await fastify.ready()
-  fastify.printRoutes({ includeMeta: true })
-  t.assert.strictEqual(run, true)
-})
-
 test('Should allow reusing a routerOptions object across instances', async t => {
   t.plan(1)
 

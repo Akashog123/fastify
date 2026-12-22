@@ -4,7 +4,7 @@ import * as https from 'node:https'
 import { Socket } from 'node:net'
 
 import { FastifyError } from '@fastify/error'
-import { ConstraintStrategy, Config as FindMyWayConfig, HTTPVersion } from 'find-my-way'
+import { ConstraintStrategy, HTTPVersion } from 'find-my-way'
 import { InjectOptions, CallbackFunc as LightMyRequestCallback, Chain as LightMyRequestChain, Response as LightMyRequestResponse } from 'light-my-request'
 
 import { AddContentTypeParser, ConstructorAction, FastifyBodyParser, FastifyContentTypeParser, getDefaultJsonParser, hasContentTypeParser, ProtoAction } from './types/content-type-parser'
@@ -80,7 +80,6 @@ declare namespace fastify {
   type FindMyWayVersion<RawServer extends RawServerBase> = RawServer extends http.Server
     ? HTTPVersion.V1
     : HTTPVersion.V2
-  type FindMyWayConfigForServer<RawServer extends RawServerBase> = FindMyWayConfig<FindMyWayVersion<RawServer>>
 
   export interface ConnectionError extends Error {
     code: string,
@@ -93,26 +92,26 @@ declare namespace fastify {
 
   type TrustProxyFunction = (address: string, hop: number) => boolean
 
-  export type FastifyRouterOptions<RawServer extends RawServerBase> = Omit<FindMyWayConfigForServer<RawServer>, 'defaultRoute' | 'onBadUrl' | 'onMaxParamLength' | 'querystringParser' | 'constraints'> & {
+  export type FastifyRouterOptions<RawServer extends RawServerBase> = {
+    allowUnsafeRegex?: boolean,
+    buildPrettyMeta?: (route: { [k: string]: unknown, store: { [k: string]: unknown } }) => object,
+    caseSensitive?: boolean,
     compile?: boolean,
     constraints?: {
       [name: string]: ConstraintStrategy<FindMyWayVersion<RawServer>, unknown>,
     },
-    defaultRoute?: (
-      req: RawRequestDefaultExpression<RawServer>,
-      res: RawReplyDefaultExpression<RawServer>
-    ) => void,
-    onBadUrl?: (
-      path: string,
-      req: RawRequestDefaultExpression<RawServer>,
-      res: RawReplyDefaultExpression<RawServer>
-    ) => void,
+    defaultRoute?: (req: FastifyRequest, res: FastifyReply) => void,
+    ignoreDuplicateSlashes?: boolean,
+    ignoreTrailingSlash?: boolean,
+    maxParamLength?: number,
+    onBadUrl?: (path: string, req: FastifyRequest, res: FastifyReply) => void,
     onMaxParamLength?: (
       path: string,
       req: RawRequestDefaultExpression<RawServer>,
       res: RawReplyDefaultExpression<RawServer>
     ) => void,
-    querystringParser?: (str: string) => { [key: string]: unknown }
+    querystringParser?: (str: string) => { [key: string]: unknown },
+    useSemicolonDelimiter?: boolean,
   }
 
   /**
