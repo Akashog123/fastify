@@ -36,7 +36,7 @@ const defaultInitOptions = {
   requestIdHeader: false,
   http2SessionTimeout: 72000, // 72 seconds
   exposeHeadRoutes: true,
-  allowErrorHandlerOverride: false,
+  allowErrorHandlerOverride: true, // TODO: set to false in v6
   routerOptions: {
     allowUnsafeRegex: false,
     caseSensitive: true,
