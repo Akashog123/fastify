@@ -37,3 +37,15 @@ export type FastifyPluginAsync<
     TypeProvider>,
   opts: Options
 ) => Promise<void>
+
+/**
+ * FastifyPlugin
+ *
+ * @deprecated union type doesn't work well with type inference in TS and is therefore deprecated
+ * in favor of FastifyPluginCallback and FastifyPluginAsync
+ */
+export type FastifyPlugin<
+  Options extends FastifyPluginOptions = Record<never, never>,
+  Server extends RawServerBase = RawServerDefault,
+  TypeProvider extends FastifyTypeProvider = FastifyTypeProviderDefault
+> = FastifyPluginCallback<Options, Server, TypeProvider> | FastifyPluginAsync<Options, Server, TypeProvider>
