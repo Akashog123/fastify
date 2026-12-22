@@ -86,7 +86,7 @@ export interface FastifyRequest<RouteGeneric extends RouteGenericInterface = Rou
    * Parsed from request host metadata.
    * Treat as untrusted input and validate before security-sensitive use.
    */
-  readonly port: number | null;
+  readonly port: number;
   readonly hostname: string;
   readonly url: string;
   readonly originalUrl: string;
