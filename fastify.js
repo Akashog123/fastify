@@ -89,6 +89,7 @@ const {
 } = errorCodes
 
 const { buildErrorHandler } = require('./lib/error-handler.js')
+const { FSTDEP023 } = require('./lib/warnings.js')
 
 const initChannel = diagnostics.channel('fastify.initialization')
 
@@ -943,6 +944,9 @@ function processOptions (options, defaultRoute, onBadUrl, onMaxParamLength) {
   const requestIdHeader = typeof options.requestIdHeader === 'string' && options.requestIdHeader.length !== 0 ? options.requestIdHeader.toLowerCase() : (options.requestIdHeader === true && 'request-id')
   const genReqId = reqIdGenFactory(requestIdHeader, options.genReqId)
   options.bodyLimit = options.bodyLimit || defaultInitOptions.bodyLimit
+  if (options.disableRequestLogging !== undefined) {
+    FSTDEP023()
+  }
 
   const { logger, hasLogger } = createLogger(options)
 

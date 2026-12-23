@@ -390,20 +390,20 @@ test('createLogController should create default when no instance provided', t =>
 test('createLogController should throw on invalid type', t => {
   t.plan(1)
   t.assert.throws(() => {
-    createLogController({ logController: 'bad' })
+    createLogController({ disableRequestLogging: false, logController: 'bad' })
   }, { code: 'FST_ERR_LOG_INVALID_LOG_CONTROLLER' })
 })
 
 test('createLogController should throw when plain object is provided', t => {
   t.plan(1)
   t.assert.throws(() => {
-    createLogController({ logController: { incomingRequest: () => { } } })
+    createLogController({ disableRequestLogging: false, logController: { incomingRequest: () => { } } })
   }, { code: 'FST_ERR_LOG_INVALID_LOG_CONTROLLER' })
 })
 
 test('createLogController should accept null', t => {
   t.plan(1)
-  const logController = createLogController({ logController: null })
+  const logController = createLogController({ disableRequestLogging: false, logController: null })
   t.assert.ok(logController)
 })
 
