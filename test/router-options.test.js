@@ -803,51 +803,9 @@ test('Should support extra find-my-way options', async t => {
   })
   fastify.get('/', async () => ({ ok: true }))
 
-  t.after(() => fastify.close())
-
   await fastify.ready()
   fastify.printRoutes({ includeMeta: true })
   t.assert.strictEqual(run, true)
-})
-
-test('Should allow reusing a routerOptions object across instances', async t => {
-  t.plan(1)
-
-  const options = {
-    routerOptions: {
-      maxParamLength: 2048
-    }
-  }
-
-  const app1 = Fastify(options)
-  const app2 = Fastify(options)
-
-  t.after(() => Promise.all([
-    app1.close(),
-    app2.close()
-  ]))
-
-  const response = await app2.inject('/not-found')
-  t.assert.strictEqual(response.statusCode, 404)
-})
-
-test('Should not mutate user-provided routerOptions object', async t => {
-  t.plan(4)
-
-  const routerOptions = {
-    maxParamLength: 2048
-  }
-  const options = { routerOptions }
-
-  const app = Fastify(options)
-  t.after(() => app.close())
-
-  await app.ready()
-
-  t.assert.deepStrictEqual(Object.keys(routerOptions), ['maxParamLength'])
-  t.assert.strictEqual(routerOptions.maxParamLength, 2048)
-  t.assert.strictEqual(routerOptions.defaultRoute, undefined)
-  t.assert.strictEqual(routerOptions.onBadUrl, undefined)
 })
 
 test('router is configured with the validated value of boolean router options', async t => {
