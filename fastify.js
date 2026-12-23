@@ -38,6 +38,7 @@ const {
 } = require('./lib/symbols.js')
 
 const { createServer } = require('./lib/server')
+const PonyPromise = require('./lib/promise')
 const Reply = require('./lib/reply')
 const Request = require('./lib/request')
 const Context = require('./lib/context.js')
@@ -575,7 +576,7 @@ function fastify (serverOptions) {
     // It will work as a barrier for all the .ready() calls (ensuring single hook execution)
     // as well as a flow control mechanism to chain cbs and further
     // promises
-    this[kState].readyResolver = Promise.withResolvers()
+    this[kState].readyResolver = PonyPromise.withResolvers()
 
     if (!cb) {
       return this[kState].readyResolver.promise
