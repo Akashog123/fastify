@@ -142,7 +142,7 @@ declare namespace fastify {
     serverFactory?: FastifyServerFactory<RawServer>,
     requestIdHeader?: string | false,
     genReqId?: (req: RawRequestDefaultExpression<RawServer>) => string,
-    trustProxy?: boolean | string | string[] | TrustProxyFunction,
+    trustProxy?: boolean | string | string[] | number | TrustProxyFunction,
     schemaController?: FastifySchemaControllerOptions;
     return503OnClosing?: boolean,
     frameworkErrors?: <
