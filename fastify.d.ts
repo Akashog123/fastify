@@ -4,6 +4,7 @@ import * as https from 'node:https'
 import { Socket } from 'node:net'
 
 import { FastifyError } from '@fastify/error'
+import { Options as FJSOptions } from '@fastify/fast-json-stringify-compiler'
 import { ConstraintStrategy, Config as FindMyWayConfig, HTTPVersion } from 'find-my-way'
 import { InjectOptions, CallbackFunc as LightMyRequestCallback, Chain as LightMyRequestChain, Response as LightMyRequestResponse } from 'light-my-request'
 
@@ -144,6 +145,7 @@ declare namespace fastify {
     genReqId?: (req: RawRequestDefaultExpression<RawServer>) => string,
     trustProxy?: boolean | string | string[] | TrustProxyFunction,
     schemaController?: FastifySchemaControllerOptions;
+    serializerOpts?: FJSOptions | Record<string, unknown>,
     return503OnClosing?: boolean,
     frameworkErrors?: <
       RequestGeneric extends RequestGenericInterface = RequestGenericInterface,
