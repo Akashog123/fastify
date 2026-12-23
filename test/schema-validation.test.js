@@ -6,7 +6,6 @@ const Fastify = require('..')
 const AJV = require('ajv')
 const Schema = require('fluent-json-schema')
 const { waitForCb } = require('./helper')
-const { kRequestContentType } = require('../lib/symbols')
 const { spyWarning } = require('process-warning')
 const { FSTSEC002, FSTSEC003 } = require('../lib/warnings')
 
@@ -1879,7 +1878,6 @@ test('Schema validation when no content type is provided', async t => {
     },
     preValidation: async (request) => {
       request.headers['content-type'] = undefined
-      request[kRequestContentType] = undefined
     }
   }, async () => 'ok')
 
